@@ -1,56 +1,40 @@
+# Associations Between Word Order and Tone Across the World's Languages
 
-# WALS Linguistic Association Analysis
+Apriori association rule mining on the World Atlas of Language Structures (WALS), following CRISP-DM.
+Data Analytics CA2 (DBMS71008), Munster Technological University. Author: Rani Wheeza.
 
-## Project Overview
+## Research question
 
-This project investigates associations between grammatical word-order patterns and tonal features across the world's languages using data from the World Atlas of Language Structures (WALS).
+What associations exist between grammatical word-order patterns and tonal features across the world's
+languages, and how do these associations vary across language families and geographical regions?
 
-Apriori association-rule mining will be used to identify frequent patterns and relationships between linguistic features.
+## Key findings
 
-## Research Question
+- Word order and tone are not independent in WALS (χ² = 38.41, permutation p = 0.0001), but the
+  association is modest (Cramér's V = 0.23).
+- **SVO → Complex tone** is the strongest rule (lift 1.82), but all 36 languages behind it are in Africa
+  or Eurasia. The pattern is regional, consistent with Dryer (2009).
+- **No dominant order → No tones** (lift 1.29) is weaker but spread across 32 families and all six macroareas.
+- **SOV → No tones**, the most frequent combination, disappears in the genealogically balanced sample.
 
-What associations exist between dominant grammatical word-order patterns and tonal features across the world's languages, and how do these associations vary across language families and geographical regions?
+## Repository structure
 
-## Research Objectives
+| Folder | Contents |
+|---|---|
+| `notebooks/` | Main CRISP-DM notebook |
+| `data/raw/` | Original WALS CSV files (unchanged) |
+| `data/` | Data source, licence and data dictionary |
+| `figures/` | Figures used in the paper |
+| `paper/` | Conference-style paper (PDF) |
 
-1. Identify the most frequent combinations of word-order patterns and tonal features.
-2. Investigate associations that are stronger than expected by chance using support, confidence and lift.
-3. Compare linguistic patterns across language families and geographical regions.
+## How to run
 
-## Dataset
+1. Open `notebooks/T0XXXXXX_Wheeza_CA2_Notebook.ipynb` in Google Colab (use the badge at the top of the notebook).
+2. Upload the four CSV files from `data/raw/` using the Files panel.
+3. Select **Runtime → Run all**. The notebook runs in under a minute.
 
-- Name: World Atlas of Language Structures (WALS)
-- Version: v2020.6
-- Website: https://wals.info/
-- Download: https://wals.info/download
+Requirements are listed in `requirements.txt` (pre-installed in Google Colab).
 
-## Methodology
+## Data
 
-The project follows the CRISP-DM methodology:
-
-1. Business Understanding
-2. Data Understanding
-3. Data Preparation
-4. Modelling
-5. Evaluation
-6. Deployment / Presentation
-
-## Technologies
-
-- Python
-- Google Colab
-- Pandas
-- Matplotlib
-- MLxtend
-- GitHub
-
-## Project Structure
-
-- notebooks/: Jupyter notebooks
-- data/: Raw and processed datasets
-- reports/: Research documentation
-- src/: Reusable Python scripts
-
-## Author - Rani Wheeza
-
-Student research project – Data Analytics CA2.
+WALS Online (Dryer and Haspelmath, 2013), version v2020.6, CC BY 4.0. See `data/README.md`.
